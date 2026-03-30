@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - JLK Tiles</title>
+    <meta name="description"
+        content="Learn about JLK Tiles, our mission, values, expert team, and milestones over the years in Andhra Pradesh.">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 0;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--border);
+            z-index: 0;
+        }
+
+        .timeline-item {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            width: 25%;
+            padding: 0 15px;
+        }
+
+        .timeline-dot {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            margin: 0 auto 15px;
+            border: 4px solid var(--white);
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-year {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--primary);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .timeline {
+                flex-direction: column;
+                padding-left: 20px;
+            }
+
+            .timeline::before {
+                top: 0;
+                left: 30px;
+                width: 2px;
+                height: 100%;
+            }
+
+            .timeline-item {
+                width: 100%;
+                text-align: left;
+                padding: 20px 0 20px 40px;
+            }
+
+            .timeline-dot {
+                position: absolute;
+                left: -1px;
+                top: 25px;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-brand">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            JLK Tiles
+        </a>
+        <div class="nav-links">
+            <a href="index.html" class="nav-item">Home</a>
+            <a href="products.html" class="nav-item">Collection</a>
+            <a href="services.html" class="nav-item">Services</a>
+            <a href="about.html" class="nav-item active">About Us</a>
+            <a href="contact.html" class="nav-item">Contact</a>
+            <a href="contact.html" class="btn btn-primary">Get a Quote</a>
+        </div>
+        <button class="mobile-menu-btn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Page Hero -->
+    <header class="page-hero">
+        <h1 class="fade-up">About JLK Tiles</h1>
+        <div class="breadcrumb fade-up" style="transition-delay: 0.1s;">
+            <a href="index.html">Home</a> &nbsp;/&nbsp; About Us
+        </div>
+    </header>
+
+    <!-- Story Section -->
+    <section>
+        <div class="grid-2">
+            <div class="fade-up">
+                <span class="badge" style="margin-bottom: 15px;">Our Story</span>
+                <h2 style="font-size: 2.5rem; margin-bottom: 20px;">Transforming Spaces, One Tile at a Time</h2>
+                <p style="color: var(--muted); margin-bottom: 20px;">Founded over 15 years ago, JLK Tiles began with a
+                    simple mission in Andhra Pradesh: to provide homeowners, architects, and contractors with
+                    high-quality tiles that merge durability with stunning aesthetics.</p>
+                <p style="color: var(--muted); margin-bottom: 20px;">Our values are rooted in unyielding quality,
+                    customer-centricity, and design innovation. We believe every space has potential, and the right tile
+                    is the foundation of extraordinary interiors and exteriors. Today, we stand proud as a leading
+                    supplier with a sprawling catalog of over 200 distinct designs.</p>
+                <div class="grid-2" style="margin-top: 30px; gap: 20px;">
+                    <div
+                        style="background: var(--white); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Our Mission</h4>
+                        <p style="font-size: 0.9rem; color: var(--muted);">To elevate structural aesthetics by supplying
+                            world-class tiles at accessible prices without compromising durability.</p>
+                    </div>
+                    <div
+                        style="background: var(--white); padding: 20px; border-radius: var(--radius); border: 1px solid var(--border);">
+                        <h4 style="color: var(--primary); margin-bottom: 10px;">Our Vision</h4>
+                        <p style="font-size: 0.9rem; color: var(--muted);">To be the definitive choice for tiling
+                            solutions across Southern India, recognized for innovation and trust.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-img-wrap fade-up" style="border-radius: var(--radius); height: 100%;">
+                <img src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=800"
+                    alt="Beautiful tiled kitchen interior" style="height: 100%; object-fit: cover;">
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section style="background-color: white;">
+        <div style="text-align: center; margin-bottom: 50px;" class="fade-up">
+            <span class="badge" style="margin-bottom: 15px;">Why JLK Tiles</span>
+            <h2 style="font-size: 2.5rem;">What Sets Us Apart</h2>
+        </div>
+        <div class="grid-4">
+            <div class="card fade-up" style="padding: 30px; text-align: center; border: none; background: var(--bg);">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"
+                    style="margin-bottom: 20px;">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+                <h4 style="margin-bottom: 10px; font-size: 1.2rem;">Quality Products</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Stringent quality control guarantees durable,
+                    long-lasting tiles.</p>
+            </div>
+            <div class="card fade-up"
+                style="padding: 30px; text-align: center; border: none; background: var(--bg); transition-delay: 0.1s;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"
+                    style="margin-bottom: 20px;">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+                <h4 style="margin-bottom: 10px; font-size: 1.2rem;">Expert Team</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Skilled professionals to guide your selection and
+                    installation.</p>
+            </div>
+            <div class="card fade-up"
+                style="padding: 30px; text-align: center; border: none; background: var(--bg); transition-delay: 0.2s;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"
+                    style="margin-bottom: 20px;">
+                    <line x1="12" y1="1" x2="12" y2="23"></line>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+                </svg>
+                <h4 style="margin-bottom: 10px; font-size: 1.2rem;">Affordable Pricing</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Direct sourcing ensures competitive, transparent
+                    pricing.</p>
+            </div>
+            <div class="card fade-up"
+                style="padding: 30px; text-align: center; border: none; background: var(--bg); transition-delay: 0.3s;">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="1.5"
+                    style="margin-bottom: 20px;">
+                    <path
+                        d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3">
+                    </path>
+                </svg>
+                <h4 style="margin-bottom: 10px; font-size: 1.2rem;">Customer-First</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Unmatched support from consultation to
+                    post-installation.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Team Section -->
+    <section>
+        <div style="text-align: center; margin-bottom: 50px;" class="fade-up">
+            <span class="badge" style="margin-bottom: 15px;">Leadership</span>
+            <h2 style="font-size: 2.5rem;">Meet Our Founder</h2>
+        </div>
+        <div style="max-width: 500px; margin: 0 auto;">
+            <div class="card fade-up" style="text-align: center;">
+                <div class="card-img-wrap" style="height: 450px;">
+                    <img src="jlk.jpeg" alt="Founder">
+                </div>
+                <div class="card-body">
+                    <h3 class="card-title">JLK</h3>
+                    <p style="color: var(--primary); font-weight: 500;">Founder & CEO</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Milestones -->
+    <section style="background-color: var(--dark); color: var(--white);">
+        <div style="text-align: center; margin-bottom: 50px;" class="fade-up">
+            <span class="badge" style="margin-bottom: 15px; background: rgba(255,255,255,0.1); color: var(--white);">Our
+                Journey</span>
+            <h2 style="font-size: 2.5rem; color: var(--white);">Milestones</h2>
+        </div>
+
+        <div class="timeline fade-up">
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2008</div>
+                <h4 style="color: var(--white); margin-bottom: 10px;">Inception</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Started our first retail showroom in Saradhi, Andhra
+                    Pradesh.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2014</div>
+                <h4 style="color: var(--white); margin-bottom: 10px;">Expansion</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Expanded catalog to over 100 designs and built a
+                    commercial wing.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2019</div>
+                <h4 style="color: var(--white); margin-bottom: 10px;">Installation Services</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Launched our in-house expert installation and
+                    consultation service.</p>
+            </div>
+            <div class="timeline-item">
+                <div class="timeline-dot"></div>
+                <div class="timeline-year">2025</div>
+                <h4 style="color: var(--white); margin-bottom: 10px;">Digital Presence</h4>
+                <p style="color: var(--muted); font-size: 0.9rem;">Evolved into a premier digital-first supplier across
+                    South India.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="index.html" class="nav-brand" style="color: white; margin-bottom: 20px;">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="3" width="7" height="7"></rect>
+                        <rect x="14" y="14" width="7" height="7"></rect>
+                        <rect x="3" y="14" width="7" height="7"></rect>
+                    </svg>
+                    JLK Tiles
+                </a>
+                <p>An established name in Andhra Pradesh offering a stunning range of floor, wall, and designer tiles.
+                    We bring quality, aesthetics, and lasting durability to your spaces.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="products.html">Collection</a></li>
+                    <li><a href="services.html">Services</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Services</h4>
+                <ul>
+                    <li><a href="services.html">Tile Supply</a></li>
+                    <li><a href="services.html">Installation</a></li>
+                    <li><a href="services.html">Consultation</a></li>
+                    <li><a href="services.html">Custom Orders</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Info</h4>
+                <ul style="color: var(--muted);">
+                    <li style="display: flex; gap: 10px; align-items: flex-start;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                            style="flex-shrink: 0; margin-top: 4px;">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                            <circle cx="12" cy="10" r="3"></circle>
+                        </svg>
+                        <span>KVR Complex, Palakonda – Rajam Rd, Opp. JJ Inotel Hotel, Saradhi, Andhra Pradesh –
+                            532127</span>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                            </path>
+                        </svg>
+                        <a href="tel:+919182855622">+91 91828 55622</a>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z">
+                            </path>
+                            <polyline points="22,6 12,13 2,6"></polyline>
+                        </svg>
+                        <a href="mailto:info@jlktiles.com">info@jlktiles.com</a>
+                    </li>
+                    <li style="display: flex; gap: 10px; align-items: center;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <polyline points="12 6 12 12 16 14"></polyline>
+                        </svg>
+                        <span>Mon - Sat, 9:00 AM - 7:00 PM</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 JLK Tiles. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Phone Floating Button -->
+    <a href="tel:+919182855622" class="phone-float" aria-label="Call Us">
+        <svg fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="30"
+            height="30" viewBox="0 0 24 24">
+            <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+            </path>
+        </svg>
+    </a>
+
+    <!-- WhatsApp Floating Button -->
+    <a href="https://wa.me/919182855622" class="whatsapp-float" target="_blank" rel="noopener noreferrer"
+        aria-label="Chat on WhatsApp">
+        <svg fill="#fff" width="30" height="30" viewBox="0 0 24 24">
+            <path
+                d="M12.031 21.17c-1.636 0-3.235-.436-4.646-1.264l-5.186 1.36 1.385-5.056c-.91-1.442-1.39-3.111-1.39-4.823 0-5.187 4.22-9.407 9.407-9.407 2.513 0 4.876.979 6.65 2.753 1.775 1.774 2.753 4.137 2.753 6.65 0 5.187-4.22 9.407-9.407 9.407zm0-16.711c-4.025 0-7.303 3.278-7.303 7.303 0 1.286.335 2.54 1.05 3.65l.334.52-1.112 4.06 4.15-1.088.508.3c1.077.625 2.306.956 3.56.956 4.025 0 7.303-3.278 7.303-7.303 0-1.95-.76-3.784-2.14-5.163-1.378-1.38-3.212-2.14-5.162-2.14zm3.924 9.871c-.215-.107-1.272-.628-1.468-.7-.196-.07-.34-.107-.482.107-.143.214-.555.7-.68.843-.125.143-.25.16-.465.053-.215-.107-.91-.336-1.733-1.071-.64-.572-1.07-1.28-1.196-1.494-.125-.214-.013-.33.094-.437.096-.096.215-.25.322-.375.107-.125.143-.214.215-.357.072-.143.036-.268-.018-.375-.054-.107-.482-1.161-.66-1.59-.172-.416-.347-.359-.482-.366-.125-.007-.268-.007-.41-.007s-.375.054-.572.268c-.196.214-.75.732-.75 1.786s.768 2.071.875 2.214c.107.143 1.518 2.316 3.674 3.245 1.594.686 2.083.743 2.879.625.642-.095 1.272-.518 1.45-1.018.178-.5.178-.928.125-1.018-.053-.089-.196-.143-.41-.25z">
+            </path>
+        </svg>
+    </a>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>

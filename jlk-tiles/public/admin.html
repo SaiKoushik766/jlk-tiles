@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - JLK Tiles</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        body { background-color: var(--bg); }
+        .admin-nav {
+            background-color: var(--dark);
+            padding: 20px 5%;
+            color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .admin-nav .nav-brand { color: white; }
+        
+        .login-container {
+            max-width: 400px;
+            margin: 100px auto;
+            background: white;
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+        
+        .dashboard-container {
+            display: none;
+            padding: 40px 5%;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 10px;
+        }
+        
+        .tab-btn {
+            background: none;
+            border: none;
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            padding: 10px 20px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+        }
+        
+        .tab-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        .tab-content {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 800px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background-color: #f8f9fa;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        tr:hover {
+            background-color: #fdfaf6;
+        }
+        
+        .export-btn {
+            float: right;
+            margin-bottom: 20px;
+        }
+
+        .count-badge {
+            background: var(--dark);
+            color: white;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="admin-nav">
+        <div class="nav-brand">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:10px;">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            JLK Tiles Admin
+        </div>
+        <button id="logoutBtn" class="btn btn-outline" style="border-color: rgba(255,255,255,0.3); color: white; display:none;">Logout</button>
+    </nav>
+
+    <!-- Login View -->
+    <div class="login-container" id="loginView">
+        <h2 style="margin-bottom: 20px;">Admin Login</h2>
+        <div class="alert" id="loginError" style="display:none; margin-bottom: 20px;"></div>
+        <form id="loginForm">
+            <div class="form-group" style="text-align: left;">
+                <label class="form-label">Username</label>
+                <input type="text" id="username" class="form-control" required>
+            </div>
+            <div class="form-group" style="text-align: left;">
+                <label class="form-label">Password</label>
+                <input type="password" id="password" class="form-control" required>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width: 100%;">Login</button>
+        </form>
+    </div>
+
+    <!-- Dashboard View -->
+    <div class="dashboard-container" id="dashboardView">
+        <div class="tabs">
+            <button class="tab-btn active" data-target="contacts-tab">General Contacts <span class="count-badge" id="c-count">0</span></button>
+            <button class="tab-btn" data-target="enquiries-tab">Product Enquiries <span class="count-badge" id="e-count">0</span></button>
+            <button class="tab-btn" data-target="services-tab">Service Requests <span class="count-badge" id="s-count">0</span></button>
+        </div>
+
+        <!-- Contacts Tab -->
+        <div class="tab-content active" id="contacts-tab">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>General Contact Messages</h3>
+                <button class="btn btn-primary export-btn" onclick="exportTableToCSV('contactsTable', 'contacts.csv')">Export CSV</button>
+            </div>
+            <div class="table-responsive">
+                <table id="contactsTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Subject</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="contactsBody">
+                        <!-- Data populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Enquiries Tab -->
+        <div class="tab-content" id="enquiries-tab">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Product Enquiries</h3>
+                <button class="btn btn-primary export-btn" onclick="exportTableToCSV('enquiriesTable', 'enquiries.csv')">Export CSV</button>
+            </div>
+            <div class="table-responsive">
+                <table id="enquiriesTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Product</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Quantity (sq.ft)</th>
+                            <th>Message</th>
+                        </tr>
+                    </thead>
+                    <tbody id="enquiriesBody">
+                        <!-- Data populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Services Tab -->
+        <div class="tab-content" id="services-tab">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3>Service Requests</h3>
+                <button class="btn btn-primary export-btn" onclick="exportTableToCSV('servicesTable', 'service-requests.csv')">Export CSV</button>
+            </div>
+            <div class="table-responsive">
+                <table id="servicesTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Service Type</th>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Email</th>
+                            <th>Preferred Date</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody id="servicesBody">
+                        <!-- Data populated by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let authToken = '';
+
+        // Handle Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = document.getElementById('username').value;
+            const pass = document.getElementById('password').value;
+            const err = document.getElementById('loginError');
+
+            if (user === 'admin' && pass === 'jlktiles2025') {
+                authToken = pass;
+                document.getElementById('loginView').style.display = 'none';
+                document.getElementById('dashboardView').style.display = 'block';
+                document.getElementById('logoutBtn').style.display = 'block';
+                loadData();
+            } else {
+                err.style.display = 'block';
+                err.className = 'alert alert-error';
+                err.textContent = 'Invalid credentials';
+            }
+        });
+
+        // Handle Logout
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            authToken = '';
+            document.getElementById('loginView').style.display = 'block';
+            document.getElementById('dashboardView').style.display = 'none';
+            document.getElementById('logoutBtn').style.display = 'none';
+            document.getElementById('loginForm').reset();
+        });
+
+        // Tab Switching
+        const tabBtns = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                tabBtns.forEach(b => b.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                
+                btn.classList.add('active');
+                document.getElementById(btn.dataset.target).classList.add('active');
+            });
+        });
+
+        // Fetch and Populate Data
+        async function loadData() {
+            try {
+                // Fetch Contacts
+                const cRes = await fetch(`/api/admin/contacts?token=${authToken}`);
+                if (cRes.ok) {
+                    const contacts = await cRes.json();
+                    document.getElementById('c-count').textContent = contacts.length;
+                    const cBody = document.getElementById('contactsBody');
+                    cBody.innerHTML = '';
+                    contacts.forEach(row => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${new Date(row.created_at).toLocaleString()}</td>
+                            <td>${escapeHtml(row.name)}</td>
+                            <td>${escapeHtml(row.phone)}</td>
+                            <td>${escapeHtml(row.email)}</td>
+                            <td>${escapeHtml(row.subject)}</td>
+                            <td>${escapeHtml(row.message)}</td>
+                        `;
+                        cBody.appendChild(tr);
+                    });
+                }
+
+                // Fetch Enquiries
+                const eRes = await fetch(`/api/admin/enquiries?token=${authToken}`);
+                if (eRes.ok) {
+                    const enquiries = await eRes.json();
+                    document.getElementById('e-count').textContent = enquiries.length;
+                    const eBody = document.getElementById('enquiriesBody');
+                    eBody.innerHTML = '';
+                    enquiries.forEach(row => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${new Date(row.created_at).toLocaleString()}</td>
+                            <td><span class="badge">${escapeHtml(row.product)}</span></td>
+                            <td>${escapeHtml(row.name)}</td>
+                            <td>${escapeHtml(row.phone)}</td>
+                            <td>${escapeHtml(row.email || '-')}</td>
+                            <td>${escapeHtml(row.quantity || '-')}</td>
+                            <td>${escapeHtml(row.message || '-')}</td>
+                        `;
+                        eBody.appendChild(tr);
+                    });
+                }
+
+                // Fetch Service Requests
+                const sRes = await fetch(`/api/admin/service-requests?token=${authToken}`);
+                if (sRes.ok) {
+                    const services = await sRes.json();
+                    document.getElementById('s-count').textContent = services.length;
+                    const sBody = document.getElementById('servicesBody');
+                    sBody.innerHTML = '';
+                    services.forEach(row => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td>${new Date(row.created_at).toLocaleString()}</td>
+                            <td><span class="badge">${escapeHtml(row.service_type)}</span></td>
+                            <td>${escapeHtml(row.name)}</td>
+                            <td>${escapeHtml(row.phone)}</td>
+                            <td>${escapeHtml(row.email || '-')}</td>
+                            <td>${escapeHtml(row.preferred_date || '-')}</td>
+                            <td>${escapeHtml(row.description)}</td>
+                        `;
+                        sBody.appendChild(tr);
+                    });
+                }
+            } catch (error) {
+                console.error("Error loading data:", error);
+            }
+        }
+
+        // CSV Export Helper
+        function exportTableToCSV(tableId, filename) {
+            const table = document.getElementById(tableId);
+            let csv = [];
+            for (let i = 0; i < table.rows.length; i++) {
+                let row = [], cols = table.rows[i].querySelectorAll('td, th');
+                for (let j = 0; j < cols.length; j++) {
+                    let data = cols[j].innerText.replace(/"/g, '""');
+                    row.push('"' + data + '"');
+                }
+                csv.push(row.join(','));
+            }
+            const csvFile = new Blob([csv.join('\n')], { type: 'text/csv' });
+            const downloadLink = document.createElement('a');
+            downloadLink.download = filename;
+            downloadLink.href = window.URL.createObjectURL(csvFile);
+            downloadLink.style.display = 'none';
+            document.body.appendChild(downloadLink);
+            downloadLink.click();
+            document.body.removeChild(downloadLink);
+        }
+
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe
+                 .toString()
+                 .replace(/&/g, "&amp;")
+                 .replace(/</g, "&lt;")
+                 .replace(/>/g, "&gt;")
+                 .replace(/"/g, "&quot;")
+                 .replace(/'/g, "&#039;");
+        }
+    </script>
+</body>
+</html>
